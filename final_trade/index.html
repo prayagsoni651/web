@@ -11,6 +11,9 @@
 </head>
 
 <body class="dark-theme">
+    <!-- Live Background Container -->
+    <div id="vanta-bg" style="position: fixed; inset: 0; z-index: -1;"></div>
+
     <!-- Preloader -->
     <div id="preloader">
         <div class="loader-content">
@@ -91,10 +94,7 @@
             <!-- Home Content -->
             <div id="home-content" class="tab-content active">
                 <!-- Banner Carousel (Mock) -->
-                <div class="banner">
-                    <img src="https://i.ibb.co/mCRz4qT/banner1.jpg" alt="WinGo Banner"
-                        onerror="this.src='https://via.placeholder.com/600x200/222/ffd700?text=WinGo+Premium+Lottery'">
-                </div>
+                <!-- Live Background visibility optimized -->
 
                 <!-- Game Grid -->
                 <section class="game-grid">
@@ -104,7 +104,7 @@
                             <h3>WinGo 1Min</h3>
                             <p>Win Every Minute</p>
                         </div>
-                        <i class="fas fa-chevron-right"></i>
+                        <button class="go-btn">GO <i class="fas fa-arrow-right"></i></button>
                     </div>
                     <div class="game-card lottery" onclick="startWinGo(3)">
                         <div class="card-icon"><i class="fas fa-dice"></i></div>
@@ -112,7 +112,7 @@
                             <h3>WinGo 3Min</h3>
                             <p>Strategic Win</p>
                         </div>
-                        <i class="fas fa-chevron-right"></i>
+                        <button class="go-btn">GO <i class="fas fa-arrow-right"></i></button>
                     </div>
                     <div class="game-card lottery" onclick="startWinGo(5)">
                         <div class="card-icon"><i class="fas fa-dice"></i></div>
@@ -120,13 +120,18 @@
                             <h3>WinGo 5Min</h3>
                             <p>High Stakes</p>
                         </div>
-                        <i class="fas fa-chevron-right"></i>
+                        <button class="go-btn">GO <i class="fas fa-arrow-right"></i></button>
                     </div>
                 </section>
             </div>
 
             <!-- WinGo Game Interface (Hidden initially) -->
             <div id="wingo-game" class="tab-content hidden">
+                <div class="view-header">
+                    <button class="back-btn" onclick="switchView('home')"><i class="fas fa-chevron-left"></i></button>
+                    <h2>WinGo Game</h2>
+                    <div style="width: 40px;"></div> <!-- Spacer -->
+                </div>
                 <div class="game-header-stats">
                     <div class="period-info">
                         <span>Period</span>
@@ -188,6 +193,12 @@
 
             <!-- Wallet View -->
             <div id="wallet-content" class="tab-content hidden">
+                <div class="view-header">
+                    <button class="back-btn" onclick="switchView('home')"><i class="fas fa-chevron-left"></i></button>
+                    <h2>Wallet</h2>
+                    <div style="width: 40px;"></div>
+                </div>
+
                 <div class="balance-card">
                     <p>Available Balance <span id="admin-indicator" class="admin-badge hidden">ADMIN</span></p>
                     <h2 id="wallet-balance">₹10,500.00</h2>
@@ -210,9 +221,11 @@
 
             <!-- Bank Card View -->
             <div id="bank-card-content" class="tab-content hidden">
-                <div class="section-header" style="padding: 15px; display: flex; align-items: center; gap: 10px;">
-                    <i class="fas fa-arrow-left" onclick="switchView('account')"></i>
-                    <h3>My Bank Card</h3>
+                <div class="view-header">
+                    <button class="back-btn" onclick="switchView('account')"><i
+                            class="fas fa-chevron-left"></i></button>
+                    <h2>Bank Card</h2>
+                    <div style="width: 40px;"></div>
                 </div>
                 <div class="bank-card-list">
                     <div class="bank-card-item">
@@ -241,6 +254,12 @@
 
             <!-- Promotion View -->
             <div id="promotion-content" class="tab-content hidden">
+                <div class="view-header">
+                    <button class="back-btn" onclick="switchView('account')"><i
+                            class="fas fa-chevron-left"></i></button>
+                    <h2>Promotion</h2>
+                    <div style="width: 40px;"></div>
+                </div>
                 <!-- Promotion content will be rendered here -->
             </div>
 
@@ -255,31 +274,66 @@
                     <li onclick="switchView('wallet')"><i class="fas fa-wallet"></i> Wallet</li>
                     <li onclick="switchView('bank-card')"><i class="fas fa-credit-card"></i> Bank Card</li>
                     <li onclick="switchView('promotions')"><i class="fas fa-users"></i> Promotion</li>
+                    <li onclick="openBgSettings()"><i class="fas fa-magic"></i> Live Backgrounds</li>
                     <li><i class="fas fa-shield-halved"></i> Security</li>
                     <li onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</li>
                 </ul>
             </div>
 
-            <!-- Bottom Navigation -->
-            <nav class="bottom-nav">
-                <button class="nav-item active" onclick="switchView('home')">
-                    <i class="fas fa-home"></i>
-                    <span>Home</span>
-                </button>
-                <button class="nav-item" onclick="switchView('game')">
-                    <i class="fas fa-gamepad"></i>
-                    <span>WinGo</span>
-                </button>
-                <button class="nav-item" onclick="switchView('wallet')">
-                    <i class="fas fa-wallet"></i>
-                    <span>Wallet</span>
-                </button>
-                <button class="nav-item" onclick="switchView('account')">
-                    <i class="fas fa-user"></i>
-                    <span>Account</span>
-                </button>
-            </nav>
+            <!-- Background Modal -->
+            <div id="bg-modal" class="modal hidden">
+                <div class="modal-content scale-in">
+                    <div class="modal-header">
+                        <h3>Background Mode</h3>
+                        <span class="close" onclick="closeModal('bg-modal')">&times;</span>
+                    </div>
+                    <div class="bg-options"
+                        style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 10px;">
+                        <div class="bg-opt" onclick="setVanta('net')"
+                            style="background: #1e293b; padding: 20px; border-radius: 12px; text-align: center; border: 1px solid #334155;">
+                            <i class="fas fa-project-diagram"></i>
+                            <p>Premium Net</p>
+                        </div>
+                        <div class="bg-opt" onclick="setVanta('waves')"
+                            style="background: #1e1b4b; padding: 20px; border-radius: 12px; text-align: center; border: 1px solid #312e81;">
+                            <i class="fas fa-wave-square"></i>
+                            <p>Smooth Waves</p>
+                        </div>
+                        <div class="bg-opt" onclick="setVanta('dots')"
+                            style="background: #0f172a; padding: 20px; border-radius: 12px; text-align: center; border: 1px solid #1e293b;">
+                            <i class="fas fa-braille"></i>
+                            <p>Modern Dots</p>
+                        </div>
+                        <div class="bg-opt" onclick="setVanta('none')"
+                            style="background: #000; padding: 20px; border-radius: 12px; text-align: center; border: 1px solid #444;">
+                            <i class="fas fa-ban"></i>
+                            <p>No Effect</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="switchView('home')">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" onclick="switchView('game')">
+                <i class="fas fa-gamepad"></i>
+                <span>WinGo</span>
+            </button>
+            <button class="nav-item" onclick="switchView('wallet')">
+                <i class="fas fa-wallet"></i>
+                <span>Wallet</span>
+            </button>
+            <button class="nav-item" onclick="switchView('account')">
+                <i class="fas fa-user"></i>
+                <span>Account</span>
+            </button>
+        </nav>
+    </div>
     </div>
 
     <!-- Betting Modal -->
@@ -366,6 +420,12 @@
             </div>
         </div>
     </div>
+
+    <!-- Vanta.js Dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.waves.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.dots.min.js"></script>
 
     <script src="script.js"></script>
 </body>

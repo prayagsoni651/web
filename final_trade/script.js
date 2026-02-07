@@ -11,6 +11,7 @@ let state = {
         adminRevenue: 5420.00,
         loggedIn: true
     },
+    bgEffect: null,
     activeView: 'home',
     currentGame: 1, // minutes
     timer: 60,
@@ -458,6 +459,7 @@ window.onload = () => {
                 document.getElementById('preloader').classList.add('hidden');
                 syncWithServer();
                 setInterval(syncWithServer, 5000); // Periodically sync with server
+                setVanta('net'); // Initial background
             }, 500);
         }
     }, 50);
@@ -466,3 +468,60 @@ window.onload = () => {
     updateUI();
     renderTransactions();
 };
+
+// ==========================================================================
+// LIVE BACKGROUNDS (VANTA.JS)
+// ==========================================================================
+function openBgSettings() {
+    document.getElementById('bg-modal').classList.remove('hidden');
+}
+
+function setVanta(type) {
+    if (state.bgEffect) state.bgEffect.destroy();
+
+    if (type === 'none') {
+        state.bgEffect = null;
+        closeModal('bg-modal');
+        return;
+    }
+
+    const config = {
+        el: "#vanta-bg",
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.00,
+        minWidth: 200.00,
+        scale: 1.00,
+        scaleMobile: 1.00,
+        color: 0xfbbf24,
+        backgroundColor: 0x09090b
+    };
+
+    if (type === 'net') {
+        state.bgEffect = VANTA.NET({
+            ...config,
+            points: 10.00,
+            maxDistance: 20.00,
+            spacing: 15.00
+        });
+    } else if (type === 'waves') {
+        state.bgEffect = VANTA.WAVES({
+            ...config,
+            color: 0x1e1b4b,
+            shininess: 30.00,
+            waveHeight: 15.00,
+            waveSpeed: 0.50
+        });
+    } else if (type === 'dots') {
+        state.bgEffect = VANTA.DOTS({
+            ...config,
+            color: 0xfbbf24,
+            color2: 0x94a3b8,
+            size: 3.00,
+            spacing: 35.00
+        });
+    }
+
+    closeModal('bg-modal');
+}

@@ -259,14 +259,17 @@ body {
 }
 
 .game-card {
-    background: var(--bg-card);
+    background: rgba(24, 24, 27, 0.7);
+    backdrop-filter: blur(10px);
     padding: 15px 20px;
     border-radius: 18px;
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 15px;
     cursor: pointer;
-    border: 1px solid #27272a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 12px;
 }
 
 .card-icon {
@@ -425,12 +428,14 @@ body {
 
 /* WALLET */
 .balance-card {
-    background: linear-gradient(135deg, #1e1b4b, #111827);
+    background: rgba(30, 27, 75, 0.7);
+    backdrop-filter: blur(15px);
     padding: 30px;
     border-radius: 24px;
     margin: 15px;
     text-align: center;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .balance-card h2 {
@@ -524,10 +529,11 @@ body {
 }
 
 .bank-card-item {
-    background: linear-gradient(135deg, #1e293b, #0f172a);
+    background: rgba(30, 41, 59, 0.8);
+    backdrop-filter: blur(10px);
     padding: 20px;
     border-radius: 18px;
-    border: 1px solid #334155;
+    border: 1px solid rgba(255, 255, 255, 0.1);
     margin-bottom: 15px;
     position: relative;
     overflow: hidden;
@@ -741,4 +747,70 @@ body {
         transform: scale(1);
         opacity: 1;
     }
+}
+
+/* NAVIGATION ENHANCEMENTS */
+.view-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    background: rgba(24, 24, 27, 0.5);
+    backdrop-filter: blur(10px);
+    border-radius: 0 0 15px 15px;
+}
+
+.view-header h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary-gold);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.back-btn {
+    background: rgba(251, 191, 36, 0.1);
+    border: 1px solid var(--primary-gold);
+    color: var(--primary-gold);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-btn:active {
+    transform: scale(0.9);
+    background: var(--primary-gold);
+    color: #000;
+}
+
+.go-btn {
+    background: var(--primary-gold);
+    color: #000;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 4px 10px rgba(251, 191, 36, 0.3);
+}
+
+.bg-opt:active {
+    transform: scale(0.95);
+    background: var(--primary-gold) !important;
+    color: #000;
+}
+
+.bg-opt i {
+    font-size: 24px;
+    margin-bottom: 8px;
+    display: block;
 }
