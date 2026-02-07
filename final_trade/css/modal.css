@@ -1,0 +1,159 @@
+.modal-overlay {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s;
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    width: 100%;
+    max-width: 480px;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    padding: var(--space-lg);
+    transform: translateY(0);
+    transition: transform 0.3s;
+}
+
+.modal-overlay.hidden .modal-content {
+    transform: translateY(100%);
+}
+
+.modal-header {
+    background: var(--gradient-green);
+    /* Default, JS changes this */
+    margin: calc(var(--space-lg) * -1);
+    margin-bottom: var(--space-lg);
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.modal-header h3 {
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.close-btn {
+    background: rgba(255, 255, 255, 0.2);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: white;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Modal Controls */
+.bet-label {
+    color: var(--text-muted);
+    margin-bottom: var(--space-sm);
+}
+
+.money-select {
+    display: flex;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+}
+
+.money-btn {
+    flex: 1;
+    padding: 8px;
+    background: var(--bg-lighter);
+    color: var(--text-muted);
+    border-radius: var(--radius-sm);
+}
+
+.money-btn.active {
+    background: var(--primary);
+    color: black;
+    font-weight: 700;
+}
+
+.quantity-control {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-lg);
+}
+
+.qty-stepper {
+    display: flex;
+    align-items: center;
+    background: var(--bg-lighter);
+    border-radius: var(--radius-full);
+}
+
+.step-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+    color: var(--text-main);
+    background: none;
+}
+
+#bet-qty {
+    width: 50px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.total-agreed {
+    color: var(--primary);
+    font-size: 0.9rem;
+    margin-bottom: var(--space-md);
+    text-align: right;
+}
+
+.agreement {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: var(--space-lg);
+}
+
+.modal-footer {
+    display: flex;
+    gap: var(--space-md);
+}
+
+.cancel-btn,
+.confirm-btn {
+    flex: 1;
+    padding: 14px;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+}
+
+.cancel-btn {
+    background: var(--bg-lighter);
+    color: var(--text-muted);
+}
+
+.confirm-btn {
+    background: var(--gradient-gold);
+    color: black;
+    box-shadow: 0 4px 15px rgba(217, 172, 79, 0.3);
+}

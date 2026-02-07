@@ -1,0 +1,114 @@
+/* Result Popup */
+.result-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.8);
+    animation: fadeIn 0.3s ease;
+}
+
+.result-content {
+    background: var(--bg-card);
+    width: 300px;
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    position: relative;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="2" fill="white" opacity="0.1"/><circle cx="90" cy="90" r="2" fill="white" opacity="0.1"/></svg>');
+}
+
+.result-popup.win .result-content {
+    border: 2px solid var(--primary);
+    background: radial-gradient(circle at center, #2e2412 0%, #191c24 100%);
+}
+
+.result-popup.lose .result-content {
+    border: 2px solid var(--text-muted);
+}
+
+.result-header {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.result-popup.win .result-header {
+    color: var(--primary);
+}
+
+.result-popup.lose .result-header {
+    color: var(--text-muted);
+}
+
+.result-amount {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+.result-popup.win .result-amount {
+    color: var(--green);
+}
+
+.result-popup.lose .result-amount {
+    color: var(--red);
+}
+
+.result-id {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-top: 10px;
+}
+
+.close-popup-btn {
+    margin-top: 20px;
+    background: var(--bg-lighter);
+    color: white;
+    padding: 10px 30px;
+    border-radius: var(--radius-full);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.result-popup.fade-out {
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+/* Timer Urgent Animation */
+.timer-display.urgent .digits {
+    color: var(--red);
+    animation: pulse 0.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}

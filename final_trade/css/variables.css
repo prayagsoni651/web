@@ -1,0 +1,32 @@
+:root {
+    /* Colors */
+    --primary: #d9ac4f;
+    --primary-dark: #c1953e;
+    --bg-dark: #0f1115;
+    --bg-card: #191c24;
+    --bg-lighter: #232833;
+    
+    --text-main: #ffffff;
+    --text-muted: #8f9aa6;
+    
+    --green: #17b15e;
+    --red: #f3454b;
+    --violet: #9c27b0;
+    
+    --gradient-gold: linear-gradient(135deg, #f8d67c 0%, #c39436 100%);
+    --gradient-green: linear-gradient(to right, #28c76f, #17b15e);
+    --gradient-violet: linear-gradient(to right, #b659c8, #861899);
+    --gradient-red: linear-gradient(to right, #ff6b70, #ea2d36);
+    
+    /* Spacing */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-full: 999px;
+}

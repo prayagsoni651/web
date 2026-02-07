@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>WinGo - Premium Color Prediction</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dark-theme">
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-content">
+            <img src="https://i.ibb.co/vzX3v6z/logo.png" alt="Logo" class="loader-logo"
+                onerror="this.src='https://via.placeholder.com/80?text=WinGo'">
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="loadProgress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div id="app">
+        <!-- Auth Screen (Initial Load if not logged in) -->
+        <div id="auth-screen" class="view hidden">
+            <div class="auth-box">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+                    <button class="auth-tab" onclick="switchAuthTab('register')">Register</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form">
+                    <div class="input-group">
+                        <i class="fas fa-mobile-alt"></i>
+                        <input type="tel" placeholder="Mobile Number" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="premium-btn">Login</button>
+                    <div class="auth-footer">
+                        <a href="#">Forgot Password?</a>
+                    </div>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="auth-form hidden">
+                    <div class="input-group">
+                        <i class="fas fa-mobile-alt"></i>
+                        <input type="tel" placeholder="Mobile Number" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" placeholder="Set Password" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-user-plus"></i>
+                        <input type="text" placeholder="Invite Code" value="123456">
+                    </div>
+                    <div class="terms">
+                        <input type="checkbox" id="agree" checked>
+                        <label for="agree">I agree to terms & conditions</label>
+                    </div>
+                    <button type="submit" class="premium-btn gold">Register</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main Dashboard View -->
+        <div id="dashboard-view" class="view">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="user-info">
+                    <img src="https://via.placeholder.com/40" alt="User" class="avatar">
+                    <div class="user-text">
+                        <p class="welcome">Welcome back,</p>
+                        <p class="username" id="display-username">User_7829</p>
+                    </div>
+                </div>
+                <div class="wallet-pill" onclick="switchView('wallet')">
+                    <i class="fas fa-wallet"></i>
+                    <span id="display-balance">₹10,500.00</span>
+                </div>
+            </header>
+
+            <!-- Home Content -->
+            <div id="home-content" class="tab-content active">
+                <!-- Banner Carousel (Mock) -->
+                <div class="banner">
+                    <img src="https://i.ibb.co/mCRz4qT/banner1.jpg" alt="WinGo Banner"
+                        onerror="this.src='https://via.placeholder.com/600x200/222/ffd700?text=WinGo+Premium+Lottery'">
+                </div>
+
+                <!-- Game Grid -->
+                <section class="game-grid">
+                    <div class="game-card lottery" onclick="startWinGo(1)">
+                        <div class="card-icon"><i class="fas fa-dice"></i></div>
+                        <div class="card-info">
+                            <h3>WinGo 1Min</h3>
+                            <p>Win Every Minute</p>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="game-card lottery" onclick="startWinGo(3)">
+                        <div class="card-icon"><i class="fas fa-dice"></i></div>
+                        <div class="card-info">
+                            <h3>WinGo 3Min</h3>
+                            <p>Strategic Win</p>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="game-card lottery" onclick="startWinGo(5)">
+                        <div class="card-icon"><i class="fas fa-dice"></i></div>
+                        <div class="card-info">
+                            <h3>WinGo 5Min</h3>
+                            <p>High Stakes</p>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </section>
+            </div>
+
+            <!-- WinGo Game Interface (Hidden initially) -->
+            <div id="wingo-game" class="tab-content hidden">
+                <div class="game-header-stats">
+                    <div class="period-info">
+                        <span>Period</span>
+                        <h4 id="period-id">20231024001</h4>
+                    </div>
+                    <div class="timer-info">
+                        <span>Time Remaining</span>
+                        <h2 id="countdown">00:59</h2>
+                    </div>
+                </div>
+
+                <!-- Betting Options -->
+                <div class="betting-area">
+                    <div class="color-btns">
+                        <button class="cb-btn green" onclick="openBetting('color', 'green')">Green</button>
+                        <button class="cb-btn violet" onclick="openBetting('color', 'violet')">Violet</button>
+                        <button class="cb-btn red" onclick="openBetting('color', 'red')">Red</button>
+                    </div>
+                    <div class="size-btns">
+                        <button class="sb-btn big" onclick="openBetting('size', 'big')">Big</button>
+                        <button class="sb-btn small" onclick="openBetting('size', 'small')">Small</button>
+                    </div>
+                    <div class="number-grid">
+                        <!-- Numbers 0-9 -->
+                        <button onclick="openBetting('number', 0)">0</button>
+                        <button onclick="openBetting('number', 1)">1</button>
+                        <button onclick="openBetting('number', 2)">2</button>
+                        <button onclick="openBetting('number', 3)">3</button>
+                        <button onclick="openBetting('number', 4)">4</button>
+                        <button onclick="openBetting('number', 5)">5</button>
+                        <button onclick="openBetting('number', 6)">6</button>
+                        <button onclick="openBetting('number', 7)">7</button>
+                        <button onclick="openBetting('number', 8)">8</button>
+                        <button onclick="openBetting('number', 9)">9</button>
+                    </div>
+                </div>
+
+                <!-- Game Tabs (History, Trend, My History) -->
+                <div class="game-tabs">
+                    <button class="gt-tab active" onclick="switchGameTab('history')">History</button>
+                    <button class="gt-tab" onclick="switchGameTab('trend')">Chart</button>
+                    <button class="gt-tab" onclick="switchGameTab('my-bets')">My History</button>
+                </div>
+                <div id="game-tab-content">
+                    <div id="history-list" class="gt-content active">
+                        <!-- History items injected here -->
+                    </div>
+                    <div id="trend-list" class="gt-content hidden">
+                        <canvas id="chartCanvas"></canvas>
+                        <div style="text-align: center; font-size: 10px; color: var(--text-dim); margin-top: 10px;">
+                            Showing last 10 rounds trend</div>
+                    </div>
+                    <div id="my-bets-list" class="gt-content hidden">
+                        <p class="empty" style="text-align: center; padding: 40px; color: var(--text-dim);">No bets
+                            placed yet.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wallet View -->
+            <div id="wallet-content" class="tab-content hidden">
+                <div class="balance-card">
+                    <p>Available Balance <span id="admin-indicator" class="admin-badge hidden">ADMIN</span></p>
+                    <h2 id="wallet-balance">₹10,500.00</h2>
+                    <div id="admin-revenue-info" class="hidden"
+                        style="margin-top: -15px; margin-bottom: 15px; font-size: 12px; color: var(--green);">
+                        Platform Revenue: <span id="admin-revenue">₹0.00</span>
+                    </div>
+                    <div class="wallet-btns">
+                        <button class="w-btn recharge" onclick="openPayment('recharge')">Recharge</button>
+                        <button class="w-btn withdraw" onclick="openPayment('withdraw')">Withdraw</button>
+                    </div>
+                </div>
+                <div class="transaction-history">
+                    <h3>Recent Transactions</h3>
+                    <div id="txn-list">
+                        <!-- Items injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bank Card View -->
+            <div id="bank-card-content" class="tab-content hidden">
+                <div class="section-header" style="padding: 15px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-arrow-left" onclick="switchView('account')"></i>
+                    <h3>My Bank Card</h3>
+                </div>
+                <div class="bank-card-list">
+                    <div class="bank-card-item">
+                        <div class="bc-header">
+                            <div class="bc-chip"></div>
+                            <img src="https://i.ibb.co/vzX3v6z/logo.png" alt="SBI" style="height: 20px; opacity: 0.5;">
+                        </div>
+                        <div class="bc-body">
+                            <h4 id="bc-name">PURUSHOTTAM DAS JOGI</h4>
+                            <div class="bc-details">
+                                <div>
+                                    <p>Account Number</p>
+                                    <span id="bc-acc">44890928898</span>
+                                </div>
+                                <div>
+                                    <p>IFSC Code</p>
+                                    <span id="bc-ifsc">SBIN0005497</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="premium-btn" style="margin-top: 20px;"
+                        onclick="alert('Bank card added successfully!')">Add More Cards</button>
+                </div>
+            </div>
+
+            <!-- Promotion View -->
+            <div id="promotion-content" class="tab-content hidden">
+                <!-- Promotion content will be rendered here -->
+            </div>
+
+            <!-- Account/Profile View -->
+            <div id="profile-content" class="tab-content hidden">
+                <div class="profile-header">
+                    <img src="https://via.placeholder.com/80" alt="Avatar">
+                    <h3>User_7829</h3>
+                    <p>UID: 1029384</p>
+                </div>
+                <ul class="profile-menu">
+                    <li onclick="switchView('wallet')"><i class="fas fa-wallet"></i> Wallet</li>
+                    <li onclick="switchView('bank-card')"><i class="fas fa-credit-card"></i> Bank Card</li>
+                    <li onclick="switchView('promotions')"><i class="fas fa-users"></i> Promotion</li>
+                    <li><i class="fas fa-shield-halved"></i> Security</li>
+                    <li onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</li>
+                </ul>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav">
+                <button class="nav-item active" onclick="switchView('home')">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </button>
+                <button class="nav-item" onclick="switchView('game')">
+                    <i class="fas fa-gamepad"></i>
+                    <span>WinGo</span>
+                </button>
+                <button class="nav-item" onclick="switchView('wallet')">
+                    <i class="fas fa-wallet"></i>
+                    <span>Wallet</span>
+                </button>
+                <button class="nav-item" onclick="switchView('account')">
+                    <i class="fas fa-user"></i>
+                    <span>Account</span>
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Betting Modal -->
+    <div id="bet-modal" class="modal hidden">
+        <div class="modal-content slide-up">
+            <div class="modal-header">
+                <h3>Place Your Bet</h3>
+                <span class="close" onclick="closeModal('bet-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="bet-selection-info">
+                    <span id="bet-target-type">Color</span>: <span id="bet-target-value">Green</span>
+                </div>
+                <div class="amount-picker">
+                    <button onclick="setBetAmount(10)">10</button>
+                    <button onclick="setBetAmount(100)">100</button>
+                    <button onclick="setBetAmount(1000)">1K</button>
+                    <button onclick="setBetAmount(10000)">10K</button>
+                </div>
+                <div class="multiplier">
+                    <span>Amount</span>
+                    <input type="number" id="bet-amount-input" value="100">
+                </div>
+                <div class="total-bet">
+                    Total: <span id="total-bet-display">₹100</span>
+                </div>
+                <button class="confirm-btn" onclick="confirmBet()">Confirm Bet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal (Recharge/Withdraw) -->
+    <div id="payment-modal" class="modal hidden">
+        <div class="modal-content scale-in">
+            <div class="modal-header">
+                <h3 id="payment-title">Recharge</h3>
+                <span class="close" onclick="closeModal('payment-modal')">&times;</span>
+            </div>
+            <div id="recharge-form" class="payment-body">
+                <p>Select Amount</p>
+                <div class="quick-amounts">
+                    <button onclick="setPayAmount(500)">500</button>
+                    <button onclick="setPayAmount(1000)">1000</button>
+                    <button onclick="setPayAmount(2000)">2000</button>
+                </div>
+                <div class="input-pay">
+                    <input type="number" id="pay-amount-input" placeholder="Min 100">
+                </div>
+                <div id="upi-qr-section" class="hidden"
+                    style="text-align: center; padding: 15px; background: #27272a; border-radius: 12px; margin-top: 15px;">
+                    <p style="font-size: 11px; margin-bottom: 10px;">Scan QR to pay via UPI</p>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=purushottam@sbi%26pn=PURUSHOTTAM%26am=100"
+                        id="recharge-qr" style="width: 120px; border: 5px solid #fff; border-radius: 5px;">
+                    <p style="margin-top: 10px; font-weight: 700; color: var(--primary-gold);">purushottam@sbi</p>
+                    <div class="input-pay" style="margin-top: 15px;">
+                        <input type="text" id="pay-ref-input" placeholder="Enter Transaction ID (12 digits)">
+                    </div>
+                </div>
+                <button class="premium-btn" style="margin-top: 15px;" id="recharge-btn" onclick="showQR()">Next</button>
+                <button class="premium-btn hidden" style="margin-top: 15px;" id="confirm-recharge-btn"
+                    onclick="processPayment()">Confirm Payment</button>
+            </div>
+
+            <div id="withdraw-form" class="payment-body hidden">
+                <p>Withdraw Amount</p>
+                <div class="input-pay" style="margin-bottom: 15px;">
+                    <input type="number" id="withdraw-amount-input" placeholder="Min 110">
+                </div>
+                <div class="bank-details-preview"
+                    style="background: #27272a; padding: 15px; border-radius: 12px; font-size: 13px;">
+                    <p style="color: var(--text-dim); font-size: 11px; margin-bottom: 5px;">Linked Bank Account</p>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <p id="w-bank-name" style="font-weight: 700;">SBI - JAISINGHNAGAR</p>
+                            <p id="w-bank-acc" style="color: var(--text-dim);">****8898</p>
+                        </div>
+                        <i class="fas fa-chevron-right"
+                            onclick="switchView('bank-card'); closeModal('payment-modal')"></i>
+                    </div>
+                </div>
+                <p style="font-size: 10px; color: var(--red); margin-top: 10px;">* Service charge applicable: 3%</p>
+                <button class="premium-btn gold" style="margin-top: 20px;" onclick="processWithdraw()">Withdraw
+                    Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

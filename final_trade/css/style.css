@@ -1,0 +1,184 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+#app {
+    max-width: 480px;
+    /* Mobile Viewport Simulation */
+    margin: 0 auto;
+    background-color: var(--bg-dark);
+    min-height: 100vh;
+    padding-bottom: 80px;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+button {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* Header */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-md);
+    background-color: var(--bg-card);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-left: var(--space-sm);
+}
+
+.icon-btn {
+    background: none;
+    color: var(--text-main);
+    font-size: 1.4rem;
+    padding: var(--space-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Wallet */
+.wallet-card {
+    background: var(--bg-card);
+    margin: var(--space-md);
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    position: relative;
+    background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" stroke="%23ffffff10" stroke-width="2" fill="none"/></svg>');
+    background-position: right -20px top -20px;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.balance-info .label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.balance-info .amount {
+    font-size: 2rem;
+    margin: var(--space-xs) 0 var(--space-md);
+}
+
+.wallet-actions {
+    display: flex;
+    gap: var(--space-md);
+}
+
+.btn {
+    flex: 1;
+    padding: 10px;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: var(--gradient-gold);
+    color: #000;
+}
+
+.btn-secondary {
+    background: var(--bg-lighter);
+    color: var(--text-main);
+}
+
+.refresh-btn {
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-md);
+    background: none;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+}
+
+/* Game Nav */
+.game-nav {
+    display: flex;
+    overflow-x: auto;
+    padding: 0 var(--space-md);
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+    scrollbar-width: none;
+}
+
+.game-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.nav-item {
+    background: var(--bg-card);
+    color: var(--text-muted);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.nav-item.active {
+    background: var(--gradient-gold);
+    color: #000;
+    font-weight: 600;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--bg-card);
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border-top: 1px solid #ffffff10;
+    z-index: 100;
+}
+
+.tab-bar-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    text-decoration: none;
+    background: none;
+    width: 20%;
+}
+
+.tab-bar-item i {
+    font-size: 1.4rem;
+}
+
+.tab-bar-item.active {
+    color: var(--primary);
+}
+
+.tab-bar-item .ri-gamepad-line {
+    font-size: 1.6rem;
+    /* Slightly bigger game icon if we used one, but using simple ones mostly */
+}
